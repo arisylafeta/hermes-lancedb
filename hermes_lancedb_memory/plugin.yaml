@@ -1,0 +1,5 @@
+name: lancedb
+version: 1.0.0
+description: "Semantic memory search via LanceDB — hybrid vector + BM25 full-text search over session transcripts and memories."
+hooks:
+  - on_session_end

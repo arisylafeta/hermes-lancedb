@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hermes-lancedb-memory"
+version = "0.1.0"
+description = "LanceDB semantic memory plugin for Hermes Agent."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Hermes Community"},
+]
+keywords = ["hermes", "hermes-agent", "lancedb", "semantic-search", "memory", "embeddings", "vector-search", "agent-memory"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "lancedb>=0.6.0",
+    "openai>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+]
+
+# Auto-discover when installed via pip
+[project.entry-points."hermes_agent.plugins"]
+lancedb = "hermes_lancedb_memory"
+
+[project.urls]
+Homepage = "https://github.com/arisylafeta/hermes-lancedb"
+Repository = "https://github.com/arisylafeta/hermes-lancedb"
+Issues = "https://github.com/arisylafeta/hermes-lancedb/issues"
+
+[tool.setuptools]
+packages = ["hermes_lancedb_memory"]
+
+[tool.setuptools.package-data]
+hermes_lancedb_memory = ["plugin.yaml"]
